@@ -4,8 +4,8 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:laminale/firebase_options.dart';
+import 'package:laminale/routes/home.route.dart';
 import 'package:laminale/widget/login.widget.dart';
-import 'package:laminale/widget/main.widget.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -73,6 +73,6 @@ class MyHomePage extends StatefulWidget {
 class _MyHomePageState extends State<MyHomePage> {
   @override
   Widget build(BuildContext context) {
-    return true ? LoginScreen() : MainWidget();
+    return false ? LoginScreen() : HomeRouteWidget();
   }
 }

@@ -1,6 +1,6 @@
 # laminale
 
-A new Flutter project.
+AI aggregator
 
 ## Getting Started
 
