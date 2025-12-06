@@ -3,8 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_login/flutter_login.dart';
 import 'package:laminale/routes/home.route.dart';
 
-import '../IoC.dart';
-
 const users = {'dribbble@gmail.com': '12345', 'hunter@gmail.com': 'hunter'};
 
 class LoginScreen extends StatelessWidget {

@@ -23,50 +23,53 @@ class _UsersChatState extends State<UsersChatWidget> {
 
   @override
   Widget build(BuildContext context) {
-    return Chat(
-      chatController: _chatController,
-      currentUserId: 'user1',
-      onMessageSend: (text) async {
-        _chatController.insertMessage(
-          TextMessage(
-            // Better to use UUID or similar for the ID - IDs must be unique
-            id: '${Random().nextInt(1000) + 1}',
-            authorId: 'user1',
-            createdAt: DateTime.now().toUtc(),
-            text: text,
-          ),
-        );
-
-        // await widget.chat.writeTextMessage(
-        //   ChatTextMessage(fromEmail: widget.chat.currentUser.Email, text: text),
-        // );
-
-        // final msgs = await widget.chat.readTextMessages();
-
-        _chatController.insertMessage(
-          Message.image(
-            // Better to use UUID or similar for the ID - IDs must be unique
-            id: '${Random().nextInt(1000) + 1}',
-            authorId: 'user2',
-            createdAt: DateTime.now().toUtc(),
-            text: 'Hei ho!',
-            source:
-                'https://images.all-free-download.com/images/thumbjpg/wilderness_picture_cute_small_squirrel_branch_6932902.jpg',
-          ),
-        );
-      },
-      resolveUser: (UserID id) async {
-        return User(id: id, name: 'John Doe');
-      },
-      builders: Builders(
-        imageMessageBuilder:
-            (
-              context,
-              message,
-              index, {
-              required bool isSentByMe,
-              MessageGroupStatus? groupStatus,
-            }) => FlyerChatImageMessage(message: message, index: index),
+    return Container(
+      padding: EdgeInsets.fromLTRB(0,0,0,30),
+      child: Chat(
+        chatController: _chatController,
+        currentUserId: 'user1',
+        onMessageSend: (text) async {
+          _chatController.insertMessage(
+            TextMessage(
+              // Better to use UUID or similar for the ID - IDs must be unique
+              id: '${Random().nextInt(1000) + 1}',
+              authorId: 'user1',
+              createdAt: DateTime.now().toUtc(),
+              text: text,
+            ),
+          );
+      
+          // await widget.chat.writeTextMessage(
+          //   ChatTextMessage(fromEmail: widget.chat.currentUser.Email, text: text),
+          // );
+      
+          // final msgs = await widget.chat.readTextMessages();
+      
+          _chatController.insertMessage(
+            Message.image(
+              // Better to use UUID or similar for the ID - IDs must be unique
+              id: '${Random().nextInt(1000) + 1}',
+              authorId: 'user2',
+              createdAt: DateTime.now().toUtc(),
+              text: 'Hei ho!',
+              source:
+                  'https://images.all-free-download.com/images/thumbjpg/wilderness_picture_cute_small_squirrel_branch_6932902.jpg',
+            ),
+          );
+        },
+        resolveUser: (UserID id) async {
+          return User(id: id, name: 'John Doe');
+        },
+        builders: Builders(
+          imageMessageBuilder:
+              (
+                context,
+                message,
+                index, {
+                required bool isSentByMe,
+                MessageGroupStatus? groupStatus,
+              }) => FlyerChatImageMessage(message: message, index: index),
+        ),
       ),
     );
   }

@@ -42,6 +42,7 @@ dependencies:
   flutter_chat_core: ^2.8.0
   flutter_chat_ui: ^2.9.1
   flyer_chat_image_message: ^2.2.2
+  material: ^1.0.1
 
 dev_dependencies:
   flutter_test:
